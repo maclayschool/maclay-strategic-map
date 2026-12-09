@@ -1,0 +1,47 @@
+name: Refresh strategic map
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '7,22,37,52 * * * *'
+
+concurrency:
+  group: strategic-map-pages
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: python -m pip install openpyxl google-auth requests
+      - name: Download workbook
+        env:
+          DRIVE_FILE_ID: ${{ vars.DRIVE_FILE_ID }}
+          DRIVE_READER_CREDENTIALS: ${{ secrets.DRIVE_READER_CREDENTIALS }}
+        run: python download_workbook.py workbook.xlsx
+      - name: Generate dashboard
+        run: |
+          mkdir -p public
+          python build_dashboard.py workbook.xlsx --template template.html --output public/index.html
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: public
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v4
+        id: deployment
