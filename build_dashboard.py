@@ -17,13 +17,21 @@ DATA = re.compile(r"^const D = (.+);$", re.MULTILINE)
 
 
 def read_rows(book, sheet, columns):
-    rows = book[sheet].values
-    headers = next(rows)
+    worksheet = book[sheet]
+    # Spreadsheet editors can save a range smaller than the actual worksheet.
+    worksheet.reset_dimensions()
+    rows = worksheet.values
+    headers = next(rows, ())
+    missing = [label for label in columns.values() if label not in headers]
+    if missing:
+        raise ValueError(f"{sheet} is missing column headers: {', '.join(missing)}")
     indexes = {field: headers.index(label) for field, label in columns.items()}
+    key_index = next(iter(indexes.values()))
+
     for row in rows:
-        if row[indexes[next(iter(columns))]] in ("", None):
+        if key_index >= len(row) or row[key_index] in ("", None):
             continue
-        yield {field: row[index] for field, index in indexes.items()}
+        yield {field: row[index] if index < len(row) else None for field, index in indexes.items()}
 
 
 def table(book, sheet, **columns):
