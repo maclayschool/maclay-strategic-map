@@ -24,7 +24,25 @@ with AuthorizedSession(credentials) as session:
         params={"alt": "media"},
         timeout=60,
     )
-    response.raise_for_status()
+    if not response.ok:
+        try:
+            error = response.json().get("error", {})
+        except ValueError:
+            error = {}
+        reason = next(
+            (detail.get("reason") for detail in error.get("details", []) if detail.get("reason")),
+            None,
+        )
+        if not reason:
+            reason = next(
+                (detail.get("reason") for detail in error.get("errors", []) if detail.get("reason")),
+                error.get("status", "unknown"),
+            )
+        raise SystemExit(f"Google Drive download failed (HTTP {response.status_code}, {reason}).")
+    if not response.content.startswith(b"PK\x03\x04"):
+        raise ValueError("Drive did not return an Excel workbook.")
+    Path(sys.argv[1]).write_bytes(response.content)
+
     if not response.content.startswith(b"PK\x03\x04"):
         raise ValueError("Drive did not return an Excel workbook.")
     Path(sys.argv[1]).write_bytes(response.content)
