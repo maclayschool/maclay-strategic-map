@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Maclay 2026-27 Strategic Map</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600;700&display=swap">
+<style>
+/* VOICE: clean, calm, board-ready; modeled on the MCDS strategic map the Head of School liked.
+   IDEA: the whole strategic plan as a printed scorecard: priorities, objectives, initiatives, then this year's Must-Wins inside them.
+   PICTURE: thin Royal Blue progress bars on each Must-Win, Floor and Ceiling tags on every initiative, and a "how they connect" panel.
+   COLOUR and TYPE: white ground, text only in Maclay blues (Navy, Royal, slate blue); Century Gothic, Jost fallback.
+   LAYOUT: one centered column up to 1030px; objectives open like the MCDS priorities; Must-Wins nest under initiatives. */
+:root{color-scheme:light;
+ --paper:#FFFFFF;--ink:#00205B;--ink-soft:#24427E;--muted:#4F6896;--faint:#7F92B6;
+ --rule:#DCE5F2;--rule-strong:#BACBE6;--brand:#0033A0;--powder:#92C1E9;--tint:#DCE8F7;--ghost:#F3F7FC;--track:#E4ECF7}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 "Century Gothic","CenturyGothic","URW Gothic","Jost","Avant Garde",sans-serif;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;overflow-x:clip}
+.wrap{max-width:1030px;margin:0 auto;padding:clamp(30px,5vw,60px) clamp(18px,5vw,46px) 90px}
+.dash{display:inline-block;width:34px;height:3px;background:var(--brand);vertical-align:middle;flex:none}
+button{font:inherit;color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<style>
+.masthead{text-align:center;padding-bottom:36px;border-bottom:2px solid var(--brand)}
+.kicker{display:flex;align-items:center;justify-content:center;gap:14px;font-size:11px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--brand);margin:0 0 20px}
+.masthead h1{font-weight:300;font-size:clamp(34px,6.4vw,60px);line-height:1.06;margin:0 0 14px;text-transform:uppercase;letter-spacing:.01em;text-wrap:balance;color:var(--ink)}
+.masthead h1 b{font-weight:600;color:var(--brand)}
+.tagline-top{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--brand);margin:0 0 16px;font-weight:500}
+.standfirst{font-size:clamp(15.5px,1.85vw,17.5px);line-height:1.65;color:var(--ink-soft);max-width:64ch;margin:0 auto 18px}
+.asof{font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--faint)}
+.figures{display:flex;flex-wrap:wrap;justify-content:center;border-bottom:1px solid var(--rule)}
+.fig{flex:0 1 186px;padding:24px 14px 22px;display:flex;flex-direction:column;gap:6px;align-items:center;text-align:center;border-left:1px solid var(--rule)}
+.fig:first-child{border-left:none}
+.fig-n{font-size:36px;line-height:1;font-weight:300;color:var(--brand)}
+.fig-l{font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);line-height:1.5;font-weight:500}
+.legend{flex:0 0 100%;text-align:center;font-size:11px;color:var(--faint);margin:0;padding:0 0 18px;letter-spacing:.04em}
+.legend i{display:inline-block;width:14px;height:8px;vertical-align:middle;margin:0 5px 0 12px;background:var(--brand)}
+.legend i.prog{background:repeating-linear-gradient(45deg,var(--brand) 0 2px,transparent 2px 5px);opacity:.55}
+@media(max-width:560px){.fig{flex-basis:50%}.fig:nth-child(odd){border-left:none}.kicker .dash{display:none}.kicker{letter-spacing:.16em}}
+</style>
+<header class="masthead">
+  <div class="kicker"><span class="dash"></span>Maclay School &middot; <span id="planname"></span><span class="dash"></span></div>
+  <h1>2026-27 <b>Strategic Map</b></h1>
+  <p class="tagline-top" id="tagline"></p>
+  <p class="standfirst">The full strategic plan in one place: four priorities, their objectives, and the initiatives behind them, with this year's Must-Wins shown where they do their work.</p>
+  <div class="asof" id="asof"></div>
+</header>
+<div class="figures" id="figures"></div>
+
+<style>
+.connect{margin-top:44px;border:1px solid var(--tint);border-left:4px solid var(--brand);padding:26px 28px 24px}
+.c-l{font-size:10px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--brand);margin:0 0 8px}
+.connect h2{font-weight:600;font-size:19px;line-height:1.35;margin:0 0 6px;color:var(--ink)}
+.connect>p{margin:0 0 18px;font-size:14px;color:var(--ink-soft);max-width:72ch}
+.threads{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.thread{padding:4px 20px 4px 0}
+.thread+.thread{padding-left:20px;border-left:1px solid var(--rule)}
+.thread h3{font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;font-weight:600;color:var(--brand);margin:0 0 6px;line-height:1.4}
+.thread p{font-size:13px;line-height:1.55;color:var(--muted);margin:0 0 12px}
+.chips{display:flex;flex-direction:column}
+.chip{display:flex;gap:10px;align-items:baseline;text-decoration:none;color:var(--ink);font-size:13.5px;padding:6px 0;border-top:1px dotted var(--rule-strong)}
+.chip b{color:var(--brand);font-weight:600;width:22px;flex:none}
+.chip:hover span,.chip:focus-visible span{color:var(--brand);text-decoration:underline}
+.chip .lp{margin-left:auto;font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--brand);font-weight:700;white-space:nowrap}
+.feeds{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);padding:6px 0 2px}
+@media(max-width:760px){.threads{grid-template-columns:1fr}.thread,.thread+.thread{padding:12px 0;border-left:0;border-top:1px solid var(--rule)}.thread:first-child{border-top:0}}
+</style>
+<section class="connect">
+  <p class="c-l">How this year's Must-Wins connect</p>
+  <h2 id="thread-h">How the threads run through this year's work</h2>
+  <p>The numbers match the board dashboard; they are not a ranking. These threads show how the work fits together and what it is for. Consider them a working draft.</p>
+  <div class="threads" id="threads"></div>
+</section>
+
+<style>
+.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:30px}
+.keyline{font-size:11.5px;color:var(--faint);display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center}
+.tog{background:none;border:1px solid var(--rule-strong);color:var(--brand);font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;padding:10px 14px;min-height:40px;cursor:pointer}
+.tog:focus-visible,.obj-head:focus-visible,.charge-row:focus-visible{outline:2px solid var(--brand);outline-offset:3px}
+.sec{margin-top:44px;scroll-margin-top:12px}
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px 16px;flex-wrap:wrap;padding-bottom:13px;border-bottom:1px solid var(--rule-strong)}
+.sec-title{display:flex;align-items:center;gap:14px}
+.sec-head h2{font-weight:400;font-size:clamp(19px,2.8vw,24px);letter-spacing:.08em;text-transform:uppercase;margin:0;color:var(--ink);line-height:1.25}
+.sec-note{font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--faint);font-weight:500;white-space:nowrap}
+.sec-note b{color:var(--brand);font-weight:600}
+.why{font-size:14px;color:var(--ink-soft);margin:14px 0 2px;max-width:80ch}
+.goal{font-size:13px;color:var(--muted);margin:4px 0 4px;max-width:80ch}
+.goal b{color:var(--ink-soft);font-weight:600}
+.pill{display:inline-flex;align-items:center;font-size:9.5px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;padding:3px 8px;border:1px solid var(--rule-strong);color:var(--muted);white-space:nowrap;flex:none}
+.pill.go{border-color:var(--brand);color:var(--brand);background:var(--ghost)}
+.pill.ceil{border-color:var(--brand);color:#fff;background:var(--brand)}
+.pill.floor{border-color:var(--brand);color:var(--brand);background:#fff}
+.pill.quiet{border-color:var(--rule);color:var(--faint)}
+.pill.need{border-style:dashed;color:var(--muted)}
+</style>
+<div class="bar">
+  <div class="keyline"><span class="pill ceil">Ceiling</span> where Maclay invests to be distinctly better <span class="pill floor">Floor</span> raising the baseline families expect</div>
+  <button class="tog" id="tog" type="button" aria-pressed="false">Expand all</button>
+</div>
+<div id="secs"></div>
+
+<style>
+.obj{padding:22px 0 8px;border-bottom:1px dotted var(--rule-strong)}
+.obj:last-child{border-bottom:none}
+.obj-head{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;justify-content:space-between;cursor:pointer;width:100%;text-align:left;background:none;border:0;padding:0 0 12px}
+.obj-name{display:flex;align-items:baseline;gap:12px;min-width:0}
+.chev{flex:none;color:var(--faint);font-size:11px;transition:transform .15s}
+.obj.open>.obj-head .chev,.charge.open .charge-row .chev{transform:rotate(90deg)}
+.obj-num{font-size:13px;font-weight:600;color:var(--faint);letter-spacing:.06em;flex:none}
+.obj-head h3{font-weight:600;font-size:16.5px;letter-spacing:.03em;text-transform:uppercase;margin:0;color:var(--brand);line-height:1.35}
+.obj.quiet .obj-head h3{color:var(--ink-soft)}
+.obj-meta{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.meta{font-size:10.5px;letter-spacing:.11em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.meta b{color:var(--ink-soft);font-weight:600}
+.obj-body{display:none;padding:2px 0 10px}
+.obj.open .obj-body{display:block}
+.obj-text{margin:0 0 6px;padding:12px 16px;border-left:2px solid var(--tint);font-size:13.5px;line-height:1.65;color:var(--ink-soft);background:var(--ghost)}
+.ini{padding:18px 0 4px 0;border-top:1px solid var(--rule)}
+.ini:first-of-type{border-top:0}
+.ini-head{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.ini-id{font-size:11px;font-weight:600;color:var(--faint);letter-spacing:.06em;flex:none}
+.ini-t{font-weight:600;font-size:14.5px;line-height:1.4;color:var(--ink);flex:1 1 300px}
+.ini-tags{display:flex;gap:6px;flex-wrap:wrap}
+.ini-seq{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);margin:6px 0 4px 34px}
+.ini-means{font-size:13px;color:var(--muted);margin:0 0 6px 34px;max-width:78ch;line-height:1.55}
+.kids{margin-left:34px}
+.empty{font-size:12.5px;color:var(--faint);border:1px dashed var(--rule-strong);padding:9px 12px;margin:8px 0 12px}
+.alsoby{display:flex;gap:8px;align-items:baseline;font-size:12.5px;color:var(--muted);padding:8px 0;text-decoration:none;border-top:1px dotted var(--rule)}
+.alsoby b{color:var(--brand);font-weight:600}
+.alsoby:hover span{text-decoration:underline;color:var(--brand)}
+.wk{display:grid;grid-template-columns:14px minmax(0,1fr) auto;gap:4px 10px;align-items:start;padding:9px 0;border-top:1px dotted var(--rule)}
+.wk-t{font-size:13.5px;color:var(--ink);line-height:1.45}
+.wk-d{font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);margin-top:3px}
+.wk .j1{grid-column:2/-1;margin-top:2px}
+.lvl{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--brand);font-weight:700;margin:16px 0 0}
+@media(max-width:600px){.ini-seq,.ini-means,.kids{margin-left:0}}
+</style>
+
+<style>
+.charge{padding:14px 0;border-top:1px dotted var(--rule-strong)}
+.charge-row{display:grid;grid-template-columns:30px minmax(0,1fr) 200px;gap:10px 20px;align-items:start;cursor:pointer;width:100%;text-align:left;background:none;border:0;padding:0}
+.num{font-size:22px;line-height:1.05;font-weight:300;color:var(--brand)}
+.mw-k{display:block;font-size:9.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--brand);margin-bottom:3px}
+.charge-t{font-weight:600;font-size:14.5px;line-height:1.4;margin:0 0 4px;color:var(--ink);display:flex;gap:8px}
+.charge-d{display:block;font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--faint);margin:0 0 7px}
+.j1{display:flex;gap:10px;align-items:baseline;font-size:13px;color:var(--ink-soft);line-height:1.5}
+.j1 em{font-style:normal;flex:none;font-size:9.5px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--brand);border:1px solid var(--tint);background:var(--ghost);padding:2px 7px}
+.tags{display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:8px;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);align-items:center}
+.side{display:flex;flex-direction:column;gap:8px;padding-top:2px}
+.side-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.st{font-size:10px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;color:var(--muted)}
+.st.s-good{color:var(--brand)}
+.pct{font-size:13px;font-weight:700;color:var(--ink)}
+.track{position:relative;height:8px;background:var(--track)}
+.fill{position:absolute;top:0;bottom:0;background:var(--brand)}
+.fill.prog{background:repeating-linear-gradient(45deg,var(--brand) 0 2px,transparent 2px 5px);opacity:.55}
+.side-foot{font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);font-weight:500;text-align:right}
+.inits{display:none;margin:12px 0 0 50px;padding:16px 20px;background:var(--ghost);border-left:2px solid var(--tint)}
+.charge.open .inits{display:block}
+.inits h4{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--brand);margin:0 0 4px;font-weight:700}
+.inits p{margin:0 0 14px;font-size:13.5px;color:var(--ink-soft);line-height:1.6;max-width:78ch}
+.it{display:flex;gap:9px;align-items:flex-start;font-size:12.5px;line-height:1.5;color:var(--muted);padding:4px 0}
+.it.done{color:var(--ink-soft)}
+.mark{flex:none;width:12px;height:12px;margin-top:4px;border-radius:50%;border:1.5px solid var(--brand);display:grid;place-items:center;color:#fff;font-size:8px;line-height:1}
+.mark.d{background:var(--brand)}
+.mark.p{background:linear-gradient(90deg,var(--brand) 50%,transparent 50%)}
+.mark.n{border-color:var(--faint)}
+.mark.u{border-style:dashed;border-color:var(--faint)}
+.it-b{flex:1}
+.mini{display:flex;align-items:center;gap:10px;margin-top:5px}
+.mini-track{flex:0 1 160px;height:5px;background:var(--track);position:relative}
+.mini-fill{position:absolute;inset:0 auto 0 0;background:var(--brand)}
+.mini-pct{font-size:10.5px;color:var(--faint);font-weight:600}
+@media(max-width:720px){.charge-row{grid-template-columns:24px minmax(0,1fr)}.num{font-size:19px}.side{grid-column:2}.side-foot{text-align:left}.inits{margin-left:0}}
+</style>
+
+<style>
+.foot{margin-top:56px;padding-top:22px;border-top:1px solid var(--rule);font-size:13px;line-height:1.7;color:var(--muted);max-width:80ch}
+.foot p{margin:0 0 12px}
+.foot b{color:var(--ink-soft);font-weight:600}
+.tagline{color:var(--brand);font-weight:600;letter-spacing:.04em}
+@media print{
+ .wrap{padding:0}
+ .tog,.chev{display:none}
+ .obj-body,.inits{display:block!important}
+ .obj-head,.charge-row,.wk,.thread,.ini-head{break-inside:avoid}
+ .obj-head,.ini-head{break-after:avoid}
+ .inits p,.it{break-inside:avoid}
+ .figures,.connect,.inits,.obj-text,.fill,.mini-fill,.dash,.pill,.mark{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .threads{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+ .thread+.thread{padding:4px 0 4px 16px!important;border-left:1px solid var(--rule)!important;border-top:0!important}
+ .charge-row{grid-template-columns:30px minmax(0,1fr) 180px!important}.side{grid-column:auto!important}.side-foot{text-align:right!important}
+ .inits{margin-left:50px!important}
+ .ini-seq,.ini-means{margin-left:34px!important}.kids{margin-left:34px!important}
+ @page{size:letter;margin:.5in}
+}
+</style>
+<footer class="foot">
+  <p><b>How to read this map.</b> Priorities, objectives, and initiatives come from the board-approved strategic plan and its implementation guide; Floor and Ceiling tags and sequencing come from the guide. This year's Must-Wins sit under the initiatives they advance. Other work for this year appears with its status.</p>
+  <p><b>How progress is counted.</b> Each Must-Win milestone counts as 100% when done, 50% when under way, and 0% when not started, unless the owner records a specific percentage. A Must-Win's progress is the average of its milestones; objective and priority figures average their Must-Wins.</p>
+  <p><b>Sources.</b> Maclay Strategic Plan 2026-2031 and Implementation Guide (March 2026); Board of Trustees Dashboard (October 26, 2026); One School faculty and staff presentation; Head of School and Board of Trustee Goals 2026-27; top team session with Nishant Mehta (December 3, 2026).</p>
+  <p class="tagline">Be Inspired. Be Determined. Be Unstoppable.</p>
+</footer>
+</div>
+
+<script>
+{
+const D = {"planYear":"Year 1","objectives":[{"id":"4.1","reported":20}]};
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const good = s => ["On Track","Near Completion","Complete"].includes(s);
+const avg = a => a.length ? Math.round(a.reduce((s,x)=>s+x,0)/a.length) : null;
+const tName = Object.fromEntries(D.threads.map(t => [t.id, t.name]));
+const planObjs = D.objectives.filter(o => o.pid !== "PC");
+const planInits = D.initiatives.filter(i => planObjs.some(o => o.id === i.oid));
+const objOfMw = w => w.oid;
+const homeInit = w => w.inits[0] || "";
+
+document.getElementById("planname").textContent = D.plan;
+const W = ["zero","one","two","three","four","five","six","seven","eight","nine","ten","eleven","twelve"];
+const word = n => W[n] || String(n);
+const th = document.getElementById("thread-h");
+if (th) th.textContent = `${word(D.threads.length).replace(/^./, c => c.toUpperCase())} thread${D.threads.length===1?"":"s"} run${D.threads.length===1?"s":""} through the ${word(D.mustwins.length)}`;
+document.getElementById("tagline").textContent = D.tagline;
+document.getElementById("asof").textContent = "Status as of " + D.asof;
+
+const msDone = D.mustwins.reduce((s,w)=>s+w.done,0), msTot = D.mustwins.reduce((s,w)=>s+w.total,0);
+const nCeil = planInits.filter(i => /Ceiling/.test(i.fc)).length, nFloor = planInits.filter(i => /Floor/.test(i.fc)).length;
+document.getElementById("figures").innerHTML = [
+  [planObjs.length, "Objectives across 4 priorities"],
+  [planInits.length, `Initiatives (${nCeil} Ceiling, ${nFloor} Floor)`],
+  [D.mustwins.length, "Must-Wins this year"],
+  [(avg(D.mustwins.map(w=>w.pct)) ?? 0) + "%", "Avg. Must-Win progress"],
+  [msDone + " / " + msTot, "Must-Win milestones completed"],
+].map(([n,l]) => `<div class="fig"><div class="fig-n">${esc(n)}</div><div class="fig-l">${esc(l)}</div></div>`).join("") +
+  `<p class="legend"><i></i>Milestones completed<i class="prog"></i>Milestones under way</p>`;
+
+document.getElementById("threads").innerHTML = D.threads.map(t => {
+  const ws = D.mustwins.filter(w => w.thread === t.id);
+  const lead = ws.filter(w => w.role !== "Fed by the linchpins"), fed = ws.filter(w => w.role === "Fed by the linchpins");
+  const chip = w => `<a class="chip" href="#mw-${esc(w.num)}" data-mw="${esc(w.num)}"><b>${esc(w.num)}</b><span>${esc(w.short)}</span>${w.role==="Linchpin"?`<span class="lp">Linchpin</span>`:""}</a>`;
+  return `<div class="thread"><h3>${esc(t.name)}</h3><p>${esc(t.why)}</p><div class="chips">${lead.map(chip).join("")}${fed.length?`<div class="feeds">&#8595; which feed</div>`+fed.map(chip).join(""):""}</div></div>`;
+}).join("");
+
+const mark = s => ({"Done":["d","&#10003;"],"In Progress":["p",""],"Update Needed":["u",""]}[s] || ["n",""]);
+const fcPills = fc => (fc.includes("Ceiling")?`<span class="pill ceil">Ceiling</span>`:"") + (fc.includes("Floor")?`<span class="pill floor">Floor</span>`:"");
+const statusPill = s => `<span class="pill ${s==="Done"?"go":s==="Update Needed"?"need":"quiet"}">${esc(s)}</span>`;
+
+const charge = w => {
+  const solid = w.total ? Math.round(100*w.done/w.total) : 0, s = Math.min(solid, w.pct);
+  const tags = [
+    w.role ? `<span class="pill ${w.role==="Linchpin"?"go":""}">${esc(w.role)}</span>` : "",
+    w.thread && tName[w.thread] ? `<span>Thread: ${esc(tName[w.thread])}</span>` : ""
+  ].filter(Boolean).join("");
+  const ms = w.milestones.map(m => `<div class="it ${m.status==="Done"?"done":""}"><span class="mark ${mark(m.status)[0]}" aria-label="${esc(m.status)}">${mark(m.status)[1]}</span><span class="it-b"><span>${esc(m.text)}</span><span class="mini"><span class="mini-track"><span class="mini-fill" style="width:${m.pct}%"></span></span><span class="mini-pct">${m.pct}%</span></span></span></div>`).join("");
+  return `<div class="charge" id="mw-${esc(w.num)}">
+    <button class="charge-row" type="button" aria-expanded="false">
+      <span class="num">${esc(w.num)}</span>
+      <span>
+        <span class="mw-k">Must-Win ${esc(w.num)}</span>
+        <span class="charge-t"><span class="chev">&#9656;</span><span>${esc(w.title)}</span></span>
+        <span class="charge-d">${esc(w.owner)} &middot; Target: ${esc(w.due)}</span>
+        ${w.june1 ? `<span class="j1"><em>June 1</em><span>${esc(w.june1)}</span></span>` : ""}
+        ${tags ? `<span class="tags">${tags}</span>` : ""}
+      </span>
+      <span class="side">
+        <span class="side-top"><span class="st ${good(w.status)?"s-good":""}">${esc(w.status)}</span><span class="pct">${w.pct}%</span></span>
+        <span class="track"><span class="fill" style="left:0;width:${s}%"></span><span class="fill prog" style="left:${s}%;width:${Math.max(0,w.pct-s)}%"></span></span>
+        <span class="side-foot">${w.done} of ${w.total} milestones complete</span>
+      </span>
+    </button>
+    <div class="inits">
+      <h4>Where it stands</h4><p>${esc(w.stands)}</p>
+      <h4>Finish line</h4><p>${esc(w.finish)}</p>
+      <h4>Milestones</h4>${ms || `<p>Milestones not yet set.</p>`}
+    </div>
+  </div>`;
+};
+
+const workRow = k => `<div class="wk"><span class="mark ${mark(k.status)[0]}" aria-label="${esc(k.status)}">${mark(k.status)[1]}</span>
+  <div><div class="wk-t">${esc(k.item)}</div>${k.owner?`<div class="wk-d">Owner: ${esc(k.owner)}</div>`:""}</div>${statusPill(k.status)}
+  ${k.june1?`<span class="j1"><em>June 1</em><span>${esc(k.june1)}</span></span>`:""}</div>`;
+
+const initBlock = i => {
+  const home = D.mustwins.filter(w => homeInit(w) === i.id);
+  const linked = D.mustwins.filter(w => w.inits.includes(i.id) && homeInit(w) !== i.id);
+  const work = D.work.filter(k => k.iid === i.id);
+  const kids = home.map(charge).join("") +
+    linked.map(w => `<a class="alsoby" href="#mw-${esc(w.num)}" data-mw="${esc(w.num)}"><b>Must-Win ${esc(w.num)}</b><span>also advances this: ${esc(w.short)}</span></a>`).join("") +
+    work.map(workRow).join("");
+  return `<div class="ini" id="ini-${esc(i.id)}">
+    <div class="ini-head"><span class="ini-id">${esc(i.id)}</span><span class="ini-t">${esc(i.title)}</span><span class="ini-tags">${fcPills(i.fc)}</span></div>
+    ${i.seq?`<div class="ini-seq">Sequenced: ${esc(i.seq)}</div>`:""}
+    ${i.means?`<p class="ini-means">${esc(i.means)}</p>`:""}
+    <div class="kids">${kids || `<div class="empty">No Must-Win or ${esc(D.planYear)} work item yet.${i.seq?" Sequenced: "+esc(i.seq)+".":""}</div>`}</div>
+  </div>`;
+};
+
+const objBlock = o => {
+  const inits = D.initiatives.filter(i => i.oid === o.id);
+  const ws = D.mustwins.filter(w => objOfMw(w) === o.id);
+  const loose = ws.filter(w => !w.inits.length);
+  const nWork = D.work.filter(k => inits.some(i => i.id === k.iid)).length;
+  const a = avg(ws.map(w=>w.pct));
+  const pill = ws.length ? `<span class="pill go">${esc(D.planYear)} Focus</span>` : nWork ? `<span class="pill">${esc(D.planYear)} Work</span>` : `<span class="pill quiet">Later</span>`;
+  const rep = (!ws.length && o.reported !== null && o.reported !== undefined) ? ` &middot; <b>${o.reported}%</b> reported` : "";
+  const meta = `<span class="meta"><b>${inits.length}</b> initiative${inits.length===1?"":"s"}${ws.length?` &middot; <b>${ws.length}</b> Must-Win${ws.length===1?"":"s"} &middot; <b>${a}%</b> avg.`:nWork?` &middot; <b>${nWork}</b> work item${nWork===1?"":"s"}`:""}${rep}</span>`;
+  return `<div class="obj ${ws.length?"":"quiet"}" id="obj-${esc(o.id)}">
+    <button class="obj-head" type="button" aria-expanded="false">
+      <span class="obj-name"><span class="chev">&#9656;</span><span class="obj-num">${esc(o.id)}</span><h3>${esc(o.short)}</h3></span>
+      <span class="obj-meta">${meta}${pill}</span>
+    </button>
+    <div class="obj-body">
+      <p class="obj-text">${esc(o.text)}</p>
+      ${inits.map(initBlock).join("")}
+      ${loose.length?`<p class="lvl">Also advancing this objective</p><div class="kids">${loose.map(charge).join("")}</div>`:""}
+    </div>
+  </div>`;
+};
+
+document.getElementById("secs").innerHTML = D.priorities.map((p,ix) => {
+  const os = D.objectives.filter(o => o.pid === p.id);
+  const ws = D.mustwins.filter(w => os.some(o => o.id === w.oid));
+  const a = avg(ws.map(w=>w.pct));
+  const note = p.id === "PC" ? "Enabling work, all priorities" : `Priority ${ix+1} &middot; <b>${ws.length}</b> Must-Win${ws.length===1?"":"s"}${a!==null?` &middot; <b>${a}%</b> avg.`:""}`;
+  return `<section class="sec" id="${esc(p.id.toLowerCase())}">
+    <div class="sec-head"><div class="sec-title"><span class="dash"></span><h2>${esc(p.name)}</h2></div><div class="sec-note">${note}</div></div>
+    ${p.why?`<p class="why">${esc(p.why)}</p>`:""}
+    ${p.goal?`<p class="goal"><b>${p.id==="PC"?"Strategic support":"Head of School goal"}:</b> ${esc(p.goal)}</p>`:""}
+    ${os.map(objBlock).join("")}
+  </section>`;
+}).join("");
+
+const openObj = (el, on) => { el.classList.toggle("open", on); el.querySelector(".obj-head").setAttribute("aria-expanded", on); };
+const openCh = (el, on) => { el.classList.toggle("open", on); el.querySelector(".charge-row").setAttribute("aria-expanded", on); };
+const goTo = num => {
+  const c = document.getElementById("mw-" + num); if (!c) return;
+  const o = c.closest(".obj"); if (o) openObj(o, true);
+  openCh(c, true); c.scrollIntoView({behavior:"smooth", block:"start"});
+};
+document.addEventListener("click", e => {
+  const link = e.target.closest("[data-mw]");
+  if (link) { e.preventDefault(); goTo(link.dataset.mw); return; }
+  const cr = e.target.closest(".charge-row");
+  if (cr) { const c = cr.closest(".charge"); openCh(c, !c.classList.contains("open")); return; }
+  const oh = e.target.closest(".obj-head");
+  if (oh) { const o = oh.closest(".obj"); openObj(o, !o.classList.contains("open")); }
+});
+const tog = document.getElementById("tog");
+tog.addEventListener("click", () => {
+  const on = tog.getAttribute("aria-pressed") !== "true";
+  tog.setAttribute("aria-pressed", on); tog.textContent = on ? "Collapse all" : "Expand all";
+  document.querySelectorAll(".obj").forEach(o => openObj(o, on));
+  document.querySelectorAll(".charge").forEach(c => openCh(c, on));
+});
+window.addEventListener("beforeprint", () => {
+  document.querySelectorAll(".obj").forEach(o => openObj(o, true));
+  document.querySelectorAll(".charge").forEach(c => openCh(c, true));
+});
+}
+</script>
+</body>
+</html>
