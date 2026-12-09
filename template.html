@@ -249,7 +249,7 @@ document.getElementById("threads").innerHTML = D.threads.map(t => {
 }).join("");
 
 const mark = s => ({"Done":["d","&#10003;"],"In Progress":["p",""],"Update Needed":["u",""]}[s] || ["n",""]);
-const fcPills = fc => (fc.includes("Ceiling")?`<span class="pill ceil">Ceiling</span>`:"") + (fc.includes("Floor")?`<span class="pill floor">Floor</span>`:"");
+const fcPills = fc => (String(fc ?? "").includes("Ceiling")?`<span class="pill ceil">Ceiling</span>`:"") + (String(fc ?? "").includes("Floor")?`<span class="pill floor">Floor</span>`:"");
 const statusPill = s => `<span class="pill ${s==="Done"?"go":s==="Update Needed"?"need":"quiet"}">${esc(s)}</span>`;
 
 const charge = w => {
